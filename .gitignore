@@ -3,3 +3,6 @@ SUBMIT_READY.md
 BLOCKERS.md
 FORM_ANSWERS.md
 .env
+
+node_modules/
+package-lock.json

@@ -21,5 +21,4 @@ app:
     name: nodejs24.x
     memoryMB: 256
     architecture: arm64
-  # Replaced by `forge register` with the real app ID before deploy.
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/cf543ecb-9e85-4a86-a88e-a8299cfa96eb
