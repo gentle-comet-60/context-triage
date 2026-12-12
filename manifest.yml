@@ -1,0 +1,25 @@
+modules:
+  jira:issuePanel:
+    - key: context-triage-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Context Triage
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  # Replaced by `forge register` with the real app ID before deploy.
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000

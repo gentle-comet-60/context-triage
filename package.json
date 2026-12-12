@@ -1,0 +1,16 @@
+{
+  "name": "context-triage",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Explainable issue-priority scoring for Jira, built on Atlassian Forge.",
+  "scripts": { "test": "node --test" },
+  "dependencies": {
+    "@forge/api": "^4.0.0",
+    "@forge/bridge": "^5.0.0",
+    "@forge/react": "^11.0.0",
+    "@forge/resolver": "^1.6.0",
+    "react": "^18.3.1"
+  },
+  "engines": { "node": ">=22" }
+}
