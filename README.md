@@ -3,7 +3,7 @@
 Explainable issue priority scoring for Jira, built on Atlassian Forge.
 
 On a 24 scenario validation set, it placed 22 issues in the exact band
-and all 24 within one band. The 50 unit tests pass. Run
+and all 24 within one band. The 100 unit tests pass. Run
 `node scripts/validate.mjs` to see every scenario and result. This is a
 labelled scenario set, not real queue data.
 
@@ -47,7 +47,8 @@ the issue actions to see its score and reasons.
 
 ## Tests
 
-`npm test` runs the Node test runner. The 50 tests cover the keyword
-and label signals, the exact P1 to P4 score boundaries, the age cap,
-the order reasons are reported in, deterministic ranking, error
-cases, and Jira payload mapping including rough ADF shapes.
+`npm test` runs the Node test runner. The 100 tests cover the keyword
+and label signals and their wording variants, label trimming and
+duplicates, the exact P1 to P4 score boundaries, the age cap, the
+order reasons are reported in, deterministic ranking, error cases,
+and Jira payload mapping including rough ADF shapes.

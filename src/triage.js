@@ -28,9 +28,14 @@ export function scoreIssue(issue, now = Date.now()) {
   for (const s of SIGNALS) {
     if (s.pattern.test(text)) { score += s.points; reasons.push(`${s.reason} (${s.points > 0 ? "+" : ""}${s.points})`); }
   }
+  const seenLabels = new Set();
   for (const label of Array.isArray(issue.labels) ? issue.labels : []) {
-    const p = LABEL_POINTS[String(label).toLowerCase()];
-    if (p) { score += p; reasons.push(`label ${label} (${p > 0 ? "+" : ""}${p})`); }
+    const name = String(label).trim();
+    const key = name.toLowerCase();
+    if (seenLabels.has(key)) continue;
+    seenLabels.add(key);
+    const p = LABEL_POINTS[key];
+    if (p) { score += p; reasons.push(`label ${name} (${p > 0 ? "+" : ""}${p})`); }
   }
   const lowImpact = /\b(typo|cosmetic|nice to have|wishlist)\b/i.test(text);
   if (issue.createdAt && !lowImpact) {
