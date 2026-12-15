@@ -4,7 +4,8 @@
 export function adfToText(node) {
   if (!node || typeof node !== "object") return "";
   if (typeof node.text === "string") return node.text;
-  const parts = (node.content ?? []).map(adfToText).filter(Boolean);
+  const children = Array.isArray(node.content) ? node.content : [];
+  const parts = children.map(adfToText).filter(Boolean);
   return parts.join(" ");
 }
 

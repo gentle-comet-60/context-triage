@@ -28,7 +28,7 @@ export function scoreIssue(issue, now = Date.now()) {
   for (const s of SIGNALS) {
     if (s.pattern.test(text)) { score += s.points; reasons.push(`${s.reason} (${s.points > 0 ? "+" : ""}${s.points})`); }
   }
-  for (const label of issue.labels ?? []) {
+  for (const label of Array.isArray(issue.labels) ? issue.labels : []) {
     const p = LABEL_POINTS[String(label).toLowerCase()];
     if (p) { score += p; reasons.push(`label ${label} (${p > 0 ? "+" : ""}${p})`); }
   }
