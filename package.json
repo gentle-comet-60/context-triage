@@ -4,7 +4,10 @@
   "private": true,
   "type": "module",
   "description": "Explainable issue-priority scoring for Jira, built on Atlassian Forge.",
-  "scripts": { "test": "node --test" },
+  "scripts": {
+    "test": "node --test",
+    "validate": "node scripts/validate.mjs"
+  },
   "dependencies": {
     "@forge/api": "^4.0.0",
     "@forge/bridge": "^5.0.0",
@@ -12,5 +15,7 @@
     "@forge/resolver": "^1.6.0",
     "react": "^18.3.1"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  }
 }

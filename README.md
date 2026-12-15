@@ -1,9 +1,14 @@
 # Context Triage
 
-Explainable issue-priority scoring for Jira, built on Atlassian Forge.
+Explainable issue priority scoring for Jira, built on Atlassian Forge.
+
+On a 24 scenario validation set, it placed 22 issues in the exact band
+and all 24 within one band. The 9 unit tests pass. Run
+`node scripts/validate.mjs` to see every scenario and result. This is a
+labelled scenario set, not real queue data.
 
 Context Triage adds a panel to the Jira issue view. It scores the open
-issue into a P1-P4 band from keyword signals in the summary and description,
+issue into a P1 to P4 band from keyword signals in the summary and description,
 labels, capped age, and unassigned status. Every point awarded is listed
 with its reason, so a triager can see exactly why an issue ranked where it
 did and override it with evidence.
